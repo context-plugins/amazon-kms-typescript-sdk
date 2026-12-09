@@ -1,0 +1,31 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+/**
+ * Instead, use the KeySpec field in the GetPublicKey response. The KeySpec and
+ * CustomerMasterKeySpec fields have the same value. We recommend that you use the KeySpec field in
+ * your code. However, to avoid breaking changes, KMS supports both fields.
+ */
+export const CustomerMasterKeySpecAwsKeyManagementServiceOperationsApi = {
+  Rsa2048: "RSA_2048",
+  Rsa3072: "RSA_3072",
+  Rsa4096: "RSA_4096",
+  EccNistP256: "ECC_NIST_P256",
+  EccNistP384: "ECC_NIST_P384",
+  EccNistP521: "ECC_NIST_P521",
+  EccSecgP256K1: "ECC_SECG_P256K1",
+  SymmetricDefault: "SYMMETRIC_DEFAULT",
+  Hmac224: "HMAC_224",
+  Hmac256: "HMAC_256",
+  Hmac384: "HMAC_384",
+  Hmac512: "HMAC_512",
+  Sm2: "SM2",
+} as const;
+export type CustomerMasterKeySpecAwsKeyManagementServiceOperationsApi =
+  | (typeof CustomerMasterKeySpecAwsKeyManagementServiceOperationsApi)[keyof typeof CustomerMasterKeySpecAwsKeyManagementServiceOperationsApi]
+  | (string & {});
+
+export const customerMasterKeySpecAwsKeyManagementServiceOperationsApiSchema: EnumSchema<CustomerMasterKeySpecAwsKeyManagementServiceOperationsApi> =
+  s.enumOf<CustomerMasterKeySpecAwsKeyManagementServiceOperationsApi>(
+    CustomerMasterKeySpecAwsKeyManagementServiceOperationsApi,
+  );
